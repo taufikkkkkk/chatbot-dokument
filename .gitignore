@@ -1,0 +1,19 @@
+﻿# Environment & Cache Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Dataset mentah & sementara (ukuran besar)
+data/raw/*.csv
+data/processed/*.csv
+
+# File unggahan sementara
+uploads/*
+!uploads/.gitkeep
+
+# File installer & sistem
+*.whl
+.DS_Store
+Thumbs.db

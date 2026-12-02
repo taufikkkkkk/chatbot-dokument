@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocSum AI — Chatbot Ringkasan Dokumen</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <header class="chat-header">
+            <div class="header-left">
+                <div class="bot-avatar">AI</div>
+                <div>
+                    <h1>DocSum Chatbot</h1>
+                    <p class="subtitle">Custom Seq2Seq + Bahdanau Attention (PyTorch From Scratch)</p>
+                </div>
+            </div>
+            <div class="header-status">
+                {% if model_info.ready %}
+                    <span class="badge badge-online">Model Aktif • Epoch {{ model_info.epoch }} ({{ model_info.device }})</span>
+                {% else %}
+                    <span class="badge badge-offline">Model Belum Siap</span>
+                {% endif %}
+            </div>
+        </header>
+
+        <main class="chat-messages" id="chatMessages">
+            <div class="message bot-message">
+                <div class="message-bubble">
+                    <p>Halo! Saya asisten <strong>Ringkasan Dokumen</strong> yang dibangun dari nol menggunakan PyTorch.</p>
+                    <p>Kamu bisa <strong>mengunggah dokumen (.pdf, .docx, .txt)</strong> lewat tombol klip di bawah atau <strong>menempelkan teks panjang</strong> langsung di kolom chat untuk saya ringkas.</p>
+                </div>
+                <span class="message-time">Sistem Siap</span>
+            </div>
+        </main>
+
+        <div class="file-preview-bar hidden" id="filePreviewBar">
+            <span id="selectedFileName">dokumen.pdf</span>
+            <button type="button" id="removeFileBtn" title="Hapus file">&times;</button>
+        </div>
+
+        <form class="chat-input-area" id="chatForm">
+            <input type="file" id="fileInput" name="document" accept=".pdf,.docx,.txt" hidden>
+            <button type="button" class="attach-btn" id="attachBtn" title="Unggah Dokumen (PDF, DOCX, TXT)">
+                📎
+            </button>
+            <textarea
+                id="textInput"
+                name="text"
+                rows="1"
+                placeholder="Tempel teks panjang di sini atau klik 📎 untuk unggah dokumen..."
+            ></textarea>
+            <button type="submit" class="send-btn" id="sendBtn">Ringkas</button>
+        </form>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
